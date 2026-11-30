@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#1d1a33">
-  <meta name="description" content="24 jours, 24 petites surprises pour la famille.">
+  <meta name="description" content="1 jour, 1 photo : 24 souvenirs à découvrir en famille.">
   <link rel="manifest" href="manifest.json">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -20,8 +20,8 @@
 </head>
 <body>
   <header class="intro">
-    <h1>24 jours pour vous dire merci</h1>
-    <p id="subtitle">Une case par jour, pas une de plus.</p>
+    <h1>1 jour, 1 photo</h1>
+    <p id="subtitle">Un souvenir à découvrir chaque jour, pas un de plus.</p>
   </header>
 
   <main>
@@ -47,14 +47,9 @@
   </aside>
 
   <!-- Fenêtre d'une case ouverte -->
-  <dialog id="reveal" aria-labelledby="reveal-title">
+  <dialog id="reveal" aria-label="Photo du jour">
     <form method="dialog"><button class="close" aria-label="Fermer">×</button></form>
-    <p class="reveal-day" id="reveal-title"></p>
-    <figure id="reveal-figure">
-      <img id="reveal-img" alt="">
-      <div id="reveal-missing" hidden>📷 La photo arrive bientôt…</div>
-    </figure>
-    <p id="reveal-message" class="reveal-message"></p>
+    <img id="reveal-img" alt="">
   </dialog>
 
   <!-- Fenêtre case verrouillée -->

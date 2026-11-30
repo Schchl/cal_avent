@@ -133,7 +133,7 @@ body {
 
 /* ---------- Fenêtres ---------- */
 dialog {
-  width: min(92vw, 30rem);
+  width: min(94vw, 40rem);
   max-height: 92vh;
   overflow: auto;
   padding: 1.5rem 1.5rem 1.75rem;
@@ -157,33 +157,13 @@ dialog form { position: absolute; top: .5rem; right: .6rem; margin: 0; }
 .close:hover { background: rgba(0,0,0,.08); }
 .close:focus-visible { outline: 3px solid var(--night-2); }
 
-.reveal-day {
-  font-family: "Fraunces", Georgia, serif;
-  font-weight: 700;
-  font-size: 1.15rem;
-  margin: 0 2rem .9rem 0;
-}
-figure { margin: 0 0 1rem; }
 #reveal-img {
   display: block;
   width: 100%;
-  max-height: 52vh;
+  max-height: 72vh;
   object-fit: contain;
   border-radius: 10px;
   background: #e9dcc3;
-}
-#reveal-missing {
-  display: grid; place-items: center;
-  min-height: 9rem;
-  border-radius: 10px;
-  background: #e9dcc3;
-  font-style: italic;
-}
-.reveal-message {
-  margin: 0;
-  font-family: "Fraunces", Georgia, serif;
-  font-size: 1.2rem;
-  line-height: 1.55;
 }
 
 .tease { text-align: center; padding-top: 2.2rem; }
@@ -239,3 +219,9 @@ figure { margin: 0 0 1rem; }
 }
 .btn-primary { background: var(--cran, #b23a48); border-color: #b23a48; color: #fff4ea; }
 .btn:hover { filter: brightness(1.08); }
+
+/* Fenêtre photo : l'image seule */
+#reveal { padding: .5rem; width: auto; max-width: 96vw; background: var(--paper); }
+#reveal-img { display: block; max-width: 100%; max-height: 82vh; width: auto; height: auto; margin: 0 auto; border-radius: 10px; background: #e9dcc3; }
+#reveal form { z-index: 2; }
+#reveal .close { background: rgba(246, 236, 217, .9); box-shadow: 0 1px 6px rgba(0,0,0,.3); }

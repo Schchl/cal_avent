@@ -6,10 +6,7 @@
 
   const calendar = document.getElementById("calendar");
   const reveal = document.getElementById("reveal");
-  const revealDay = document.getElementById("reveal-title");
   const revealImg = document.getElementById("reveal-img");
-  const revealMissing = document.getElementById("reveal-missing");
-  const revealMessage = document.getElementById("reveal-message");
   const tease = document.getElementById("tease");
   const teaseText = document.getElementById("tease-text");
 
@@ -48,28 +45,30 @@
   }
   let opened = loadOpened();
 
-  /* ----- Photos : essaie plusieurs extensions ----- */
-  function showPhoto(day) {
-    revealImg.hidden = false;
-    revealMissing.hidden = true;
-    revealImg.alt = "Photo du " + day + " décembre";
-
+  /* ----- Photos : essaie plusieurs extensions, ouvre la fenêtre quand l'image est chargée ----- */
+  function openPhoto(day, onShown) {
     const override = CONFIG.photoOverrides && CONFIG.photoOverrides[day];
     const candidates = override
       ? ["photos/" + override]
       : EXTENSIONS.map(function (ext) { return "photos/" + day + "." + ext; });
 
     let i = 0;
-    revealImg.onerror = function () {
+    const probe = new Image();
+    probe.onload = function () {
+      revealImg.src = probe.src;
+      revealImg.alt = "Photo du " + day + " décembre";
+      if (!reveal.open) reveal.showModal();
+      if (onShown) onShown();
+    };
+    probe.onerror = function () {
       i += 1;
       if (i < candidates.length) {
-        revealImg.src = candidates[i];
+        probe.src = candidates[i];
       } else {
-        revealImg.hidden = true;
-        revealMissing.hidden = false;
+        console.warn("Photo introuvable pour le jour " + day + " (cherchée : photos/" + day + ".jpg)");
       }
     };
-    revealImg.src = candidates[0];
+    probe.src = candidates[0];
   }
 
   /* ----- Construction de la grille ----- */
@@ -127,17 +126,14 @@
       return;
     }
 
-    revealDay.textContent = day + " décembre";
-    revealMessage.textContent = CONFIG.messages[day - 1] || "";
-    showPhoto(day);
-    reveal.showModal();
-
-    if (opened.indexOf(day) === -1) {
-      opened.push(day);
-      saveOpened(opened);
-    }
-    markOpened(btn);
-    btn.classList.remove("today");
+    openPhoto(day, function () {
+      if (opened.indexOf(day) === -1) {
+        opened.push(day);
+        saveOpened(opened);
+      }
+      markOpened(btn);
+      btn.classList.remove("today");
+    });
   }
 
   /* Fermer en cliquant à côté de la fenêtre */

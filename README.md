@@ -3,7 +3,7 @@
 Site statique (HTML/CSS/JS), sans installation, prêt pour GitHub Pages.
 
 ## Personnaliser
-- **Mots doux, année, messages « trop tôt »** : modifie `config.js`.
+- **Année et messages « trop tôt »** : modifie `config.js`.
 - **Photos** : place-les dans `photos/` et nomme-les `1.jpg`, `2.jpg` … `24.jpg`
   (`.jpeg`, `.png`, `.webp` fonctionnent aussi). Autre nom ? Voir `photoOverrides` dans `config.js`.
 

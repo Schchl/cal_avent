@@ -1,6 +1,6 @@
 /* Service worker : permet l'installation et l'usage hors-ligne.
    Si tu modifies beaucoup de fichiers, change le numéro de version ci-dessous. */
-const CACHE = "avent-v1";
+const CACHE = "avent-v3";
 const CORE = [
   "./", "index.html", "style.css", "config.js", "script.js", "install.js",
   "manifest.json", "icons/icon-192.png", "icons/icon-512.png"

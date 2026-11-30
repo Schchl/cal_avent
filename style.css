@@ -1,0 +1,241 @@
+:root {
+  --night: #1d1a33;
+  --night-2: #2a2650;
+  --paper: #f6ecd9;
+  --gold: #f2b84b;
+  --ink: #241f3d;
+
+  /* palette des cases (papier cadeau) */
+  --c1: #b23a48; --t1: #fff4ea;   /* cranberry */
+  --c2: #2f5d50; --t2: #f3f0dc;   /* sapin */
+  --c3: #e8a6a1; --t3: #3a1f2b;   /* rose poudré */
+  --c4: #e0a458; --t4: #2e1f0c;   /* moutarde */
+  --c5: #5b7fa6; --t5: #f4f8ff;   /* bleu hiver */
+  --c6: #f3e9d8; --t6: #3b2b52;   /* crème */
+}
+
+* { box-sizing: border-box; }
+
+html { color-scheme: dark; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: max(clamp(1.25rem, 4vw, 3rem), env(safe-area-inset-top)) max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-right)) calc(4rem + env(safe-area-inset-bottom)) max(clamp(1rem, 4vw, 2.5rem), env(safe-area-inset-left));
+  background:
+    radial-gradient(1200px 600px at 50% -10%, var(--night-2), transparent 70%),
+    var(--night);
+  color: var(--paper);
+  font-family: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.5;
+}
+
+.intro { text-align: center; max-width: 36rem; margin: 0 auto clamp(1.5rem, 4vw, 2.75rem); }
+.intro h1 {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 6vw, 3.2rem);
+  line-height: 1.1;
+  margin: 0 0 .6rem;
+  letter-spacing: -.01em;
+}
+.intro p { margin: 0; font-style: italic; font-family: "Fraunces", Georgia, serif; opacity: .8; font-size: 1.1rem; }
+
+/* ---------- Grille ---------- */
+.calendar {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  max-width: 62rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(.6rem, 2vw, 1.1rem);
+}
+@media (min-width: 560px) { .calendar { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 900px) { .calendar { grid-template-columns: repeat(6, 1fr); } }
+
+.calendar li { perspective: 700px; }
+
+/* ---------- Une case ---------- */
+.door {
+  --bg: var(--c1); --fg: var(--t1);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 1 / 1.05;
+  border: 0;
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: clamp(1.9rem, 6.5vw, 2.8rem);
+  cursor: pointer;
+  overflow: hidden;
+  transform-origin: left center;
+  transition: transform .35s ease, filter .2s ease, box-shadow .2s ease;
+  box-shadow: 0 6px 14px rgba(0,0,0,.28);
+}
+.calendar li:nth-child(6n+1) .door { --bg: var(--c1); --fg: var(--t1); }
+.calendar li:nth-child(6n+2) .door { --bg: var(--c2); --fg: var(--t2); }
+.calendar li:nth-child(6n+3) .door { --bg: var(--c3); --fg: var(--t3); }
+.calendar li:nth-child(6n+4) .door { --bg: var(--c4); --fg: var(--t4); }
+.calendar li:nth-child(6n+5) .door { --bg: var(--c5); --fg: var(--t5); }
+.calendar li:nth-child(6n+6) .door { --bg: var(--c6); --fg: var(--t6); }
+
+/* ruban */
+.door::before, .door::after {
+  content: "";
+  position: absolute;
+  background: rgba(255,255,255,.16);
+  pointer-events: none;
+}
+.door::before { left: 0; right: 0; top: 50%; height: 9px; transform: translateY(-50%); }
+.door::after  { top: 0; bottom: 0; left: 50%; width: 9px; transform: translateX(-50%); }
+.door span { position: relative; z-index: 1; text-shadow: 0 0 0 transparent; }
+.door span::before {
+  content: "";
+  position: absolute;
+  inset: -.18em -.3em;
+  background: var(--bg);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.door:hover { filter: brightness(1.06); }
+.door:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
+/* verrouillée */
+.door.locked { filter: saturate(.55) brightness(.78); }
+.door.locked:hover { filter: saturate(.55) brightness(.9); }
+.door.locked::marker { content: ""; }
+.door .lock { position: absolute; right: 8px; bottom: 6px; font-size: .9rem; opacity: .8; z-index: 1; }
+
+/* déjà ouverte */
+.door.opened { transform: rotateY(-28deg); filter: brightness(.9); box-shadow: inset 0 0 0 100vmax rgba(255, 244, 214, .0), 0 6px 14px rgba(0,0,0,.28); }
+.door.opened .check { position: absolute; right: 8px; bottom: 6px; font-size: .85rem; z-index: 1; }
+
+/* aujourd'hui : le seul élément qui bouge de lui-même */
+.door.today { box-shadow: 0 0 0 3px var(--gold), 0 0 28px rgba(242, 184, 75, .55); animation: glow 2.4s ease-in-out infinite; }
+@keyframes glow {
+  50% { box-shadow: 0 0 0 3px var(--gold), 0 0 44px rgba(242, 184, 75, .9); }
+}
+
+/* secousse quand on clique sur une case verrouillée */
+.door.shake { animation: shake .45s; }
+@keyframes shake {
+  20% { transform: translateX(-7px) rotate(-2deg); }
+  40% { transform: translateX(7px) rotate(2deg); }
+  60% { transform: translateX(-5px) rotate(-1deg); }
+  80% { transform: translateX(5px) rotate(1deg); }
+}
+
+/* ---------- Fenêtres ---------- */
+dialog {
+  width: min(92vw, 30rem);
+  max-height: 92vh;
+  overflow: auto;
+  padding: 1.5rem 1.5rem 1.75rem;
+  border: 0;
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 30px 80px rgba(0,0,0,.55);
+}
+dialog[open] { animation: pop .3s ease; }
+dialog::backdrop { background: rgba(14, 11, 30, .72); backdrop-filter: blur(3px); }
+@keyframes pop { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+
+dialog form { position: absolute; top: .5rem; right: .6rem; margin: 0; }
+.close {
+  width: 2.4rem; height: 2.4rem;
+  border: 0; border-radius: 50%;
+  background: transparent; color: var(--ink);
+  font-size: 1.7rem; line-height: 1; cursor: pointer;
+}
+.close:hover { background: rgba(0,0,0,.08); }
+.close:focus-visible { outline: 3px solid var(--night-2); }
+
+.reveal-day {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.15rem;
+  margin: 0 2rem .9rem 0;
+}
+figure { margin: 0 0 1rem; }
+#reveal-img {
+  display: block;
+  width: 100%;
+  max-height: 52vh;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #e9dcc3;
+}
+#reveal-missing {
+  display: grid; place-items: center;
+  min-height: 9rem;
+  border-radius: 10px;
+  background: #e9dcc3;
+  font-style: italic;
+}
+.reveal-message {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.2rem;
+  line-height: 1.55;
+}
+
+.tease { text-align: center; padding-top: 2.2rem; }
+.tease p {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.35rem;
+  line-height: 1.45;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Installation (appli) ---------- */
+.foot { text-align: center; margin-top: 2rem; }
+.linkbtn {
+  background: none; border: 0; color: var(--paper); opacity: .75;
+  font: inherit; font-size: .95rem; text-decoration: underline; text-underline-offset: 3px;
+  cursor: pointer; padding: .5rem;
+}
+.linkbtn:hover { opacity: 1; }
+.linkbtn:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+.install {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 50;
+  display: flex; gap: .9rem; align-items: flex-start;
+  max-width: 34rem;
+  margin: 0 auto;
+  padding: 1rem 1.1rem calc(1rem + env(safe-area-inset-bottom));
+  background: var(--paper);
+  color: var(--ink);
+  border-radius: 18px 18px 0 0;
+  box-shadow: 0 -12px 40px rgba(0,0,0,.45);
+  transform: translateY(105%);
+  transition: transform .3s ease;
+}
+.install[hidden] { display: none; }
+.install.visible { transform: translateY(0); }
+.install-icon { border-radius: 13px; flex: none; }
+.install-body { flex: 1; min-width: 0; }
+.install-title { margin: 0; font-family: "Fraunces", Georgia, serif; font-weight: 700; font-size: 1.1rem; line-height: 1.25; }
+.install-sub { margin: .2rem 0 0; font-size: .92rem; opacity: .8; }
+.install-steps { margin: .6rem 0 0; padding: .6rem .75rem; background: #e9dcc3; border-radius: 10px; font-size: .92rem; }
+.install-steps[hidden] { display: none; }
+.install-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .8rem; }
+.btn {
+  font: inherit; font-weight: 600; font-size: .95rem;
+  padding: .6rem 1rem; border-radius: 999px; cursor: pointer;
+  border: 2px solid var(--ink); background: transparent; color: var(--ink);
+}
+.btn-primary { background: var(--cran, #b23a48); border-color: #b23a48; color: #fff4ea; }
+.btn:hover { filter: brightness(1.08); }

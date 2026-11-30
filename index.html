@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1d1a33">
+  <meta name="description" content="24 jours, 24 petites surprises pour la famille.">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Avent">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <title>Calendrier de l’Avent</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎁</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="intro">
+    <h1>24 jours pour vous dire merci</h1>
+    <p id="subtitle">Une case par jour, pas une de plus.</p>
+  </header>
+
+  <main>
+    <ol id="calendar" class="calendar" aria-label="Cases du calendrier de l’Avent"></ol>
+  </main>
+
+  <footer class="foot">
+    <button type="button" id="install-link" class="linkbtn" hidden>📲 Installer l’appli sur mon téléphone</button>
+  </footer>
+
+  <!-- Proposition d'installation : installer ou rester sur le web -->
+  <aside id="install-banner" class="install" role="dialog" aria-labelledby="install-title" hidden>
+    <img src="icons/icon-192.png" alt="" width="56" height="56" class="install-icon">
+    <div class="install-body">
+      <p id="install-title" class="install-title">Garder le calendrier sur ton téléphone ?</p>
+      <p class="install-sub">Une icône sur ton écran d’accueil, et ça marche même sans connexion.</p>
+      <p id="install-steps" class="install-steps" hidden><span id="install-steps-text"></span></p>
+      <div class="install-actions">
+        <button type="button" id="install-yes" class="btn btn-primary">Installer l’appli</button>
+        <button type="button" id="install-no" class="btn">Rester sur le web</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Fenêtre d'une case ouverte -->
+  <dialog id="reveal" aria-labelledby="reveal-title">
+    <form method="dialog"><button class="close" aria-label="Fermer">×</button></form>
+    <p class="reveal-day" id="reveal-title"></p>
+    <figure id="reveal-figure">
+      <img id="reveal-img" alt="">
+      <div id="reveal-missing" hidden>📷 La photo arrive bientôt…</div>
+    </figure>
+    <p id="reveal-message" class="reveal-message"></p>
+  </dialog>
+
+  <!-- Fenêtre case verrouillée -->
+  <dialog id="tease" class="tease" aria-live="polite">
+    <form method="dialog"><button class="close" aria-label="Fermer">×</button></form>
+    <p id="tease-text"></p>
+  </dialog>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+  <script src="install.js"></script>
+</body>
+</html>
